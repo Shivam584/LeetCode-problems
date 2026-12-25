@@ -5,13 +5,10 @@ class Solution {
       int i=0,j=0,ans=0;
       while(j<n)
       {
-        if(ch[s.charAt(j)])
+        while(i<j && ch[s.charAt(j)])
         {
-            while(i<j && ch[s.charAt(j)])
-            {
-                ch[s.charAt(i)]=false;
-                i++;
-            }
+            ch[s.charAt(i)]=false;
+            i++;
         }
         ch[s.charAt(j)]=true;
 
