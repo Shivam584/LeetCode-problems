@@ -1,23 +1,26 @@
 class Solution {
     int t[][];
-    int dp(int i,int n,int[] prices,int h)
+    int dp(int []prices, int n,int fg)
     {
-        if(i>=n)
-            return (h==1) ? prices[i-1] : 0;
-        if(t[i][h]!=-1)
-            return t[i][h];
-        int skip=dp(i+1,n,prices,h);
-        if(h==1)
-            t[i][h]= Math.max(skip, prices[i-1]+dp(i+2,n,prices,1-h));
-        else
-            t[i][h]=Math.max(skip, -prices[i-1]+dp(i+1,n,prices,1-h));
+        if(n<=0)
+            return 0;
+        if(n==1)
+                return (fg==1) ? -prices[n-1] :0;
+        if(t[n][fg]!=-1)
+        return t[n][fg];
+        if(fg==0)
+            return t[n][fg]=Math.max(prices[n-1]+dp(prices,n-1,1-fg),dp(prices,n-1,fg));
 
-    return t[i][h];
+        return t[n][fg]=Math.max(-prices[n-1]+dp(prices,n-2,1-fg),dp(prices,n-1,fg));
     }
     public int maxProfit(int[] prices) {
-        t = new int[prices.length+1][2];
-        for(int i=0;i<=prices.length;i++)
-           t[i][0]=t[i][1]=-1;
-         return dp(1,prices.length,prices,0);
+        int n=prices.length;
+        t= new int[n+1][3];
+        for(int i=0;i<=n;i++)
+        {
+            for(int j=0;j<3;j++)
+            t[i][j]=-1;
+        }
+        return dp(prices,n,0);
     }
 }
