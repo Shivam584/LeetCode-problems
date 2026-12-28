@@ -1,19 +1,19 @@
 class LRUCache {
     int c;
-    Map<Integer,Integer> mp;
+    LinkedHashMap<Integer,Integer> lhmp;
     public LRUCache(int capacity) {
-        this.c=capacity;
-        mp=new LinkedHashMap<Integer,Integer>(this.c,0.75f,true);
+        c=capacity;
+        lhmp = new LinkedHashMap<>(capacity,0.75f,true);
     }
-
+    
     public int get(int key) {
-        return mp.getOrDefault(key,-1);
+        return lhmp.getOrDefault(key,-1);
     }
     
     public void put(int key, int value) {
-        mp.put(key,value);
-        if(mp.size()>c) 
-        mp.remove(mp.keySet().iterator().next());
+            lhmp.put(key,value);
+            if(lhmp.size()>c)
+                lhmp.remove(lhmp.keySet().iterator().next());
     }
 }
 
