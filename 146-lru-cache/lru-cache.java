@@ -7,9 +7,7 @@ class LRUCache {
     }
 
     public int get(int key) {
-        if(!mp.containsKey(key))
-            return -1;
-        return mp.get(key);
+        return mp.getOrDefault(key,-1);
     }
     
     public void put(int key, int value) {
