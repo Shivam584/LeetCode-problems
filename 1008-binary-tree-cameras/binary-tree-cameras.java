@@ -15,23 +15,20 @@
  */
 class Solution {
     int ans=0;
-    int setCameras(TreeNode root)
+    int set(TreeNode root)
     {
         if(root==null)
             return 2;
-        int l=setCameras(root.left);
-        int r=setCameras(root.right);
-        if(l==0 || r==0)
-        {
-            ans++;
-            return 1;
-        }
+        int l=set(root.left);
+        int r=set(root.right);
+        if(l== 0 || r==0)
+            {
+                ans++;
+                return 1;
+            }
         return (l==1 || r==1) ? 2 : 0;
     }
-    
     public int minCameraCover(TreeNode root) {
-        return ((setCameras(root)<1)? 1 : 0)+ans;
+        return ((set(root)<1) ? 1 : 0)+ans;
     }
-
-
 }
