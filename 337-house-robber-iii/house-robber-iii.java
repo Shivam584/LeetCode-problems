@@ -13,49 +13,25 @@
  *     }
  * }
  */
- class Pair
-{
-    TreeNode node;
-    int b;
-     Pair(TreeNode node,int b)
-    {
-        this.node=node;
-        this.b=b;
-    }
-    @Override
-    public boolean equals(Object obj)
-    {
-        if(obj==null || obj.getClass()!=getClass())
-            return false;
-        
-        Pair p = (Pair)obj;
-        return p.node==this.node && this.b==p.b;
-    }
-
-    @Override
-    public int hashCode()
-    {
-        return Objects.hash(node,b);
-    }
-}
 class Solution {
-        Map<Pair,Integer> mp;
-        int dp(TreeNode root, int fg)
-        {
-            if(root==null)
-                return 0;
-            Pair p = new Pair(root,fg);
-            int c=mp.getOrDefault(p,-1);
-            if(c>-1)
-                return c;
-            int res= dp(root.left,0)+ dp(root.right,0);
-            if(fg==0)
-                res=Math.max(root.val +dp(root.left,1)+dp(root.right,1),res);
-            mp.put(p,res);
-            return res;
-        }
+    int rob (TreeNode root, Map<TreeNode,Integer> mp)
+    {
+         if(root==null)
+            return 0;
+        if(mp.containsKey(root))
+            return mp.get(root);
+        int ans=root.val;
+        if(root.left!=null)
+            ans+=rob(root.left.left,mp)+rob(root.left.right,mp);
+        if(root.right!=null)
+            ans+=rob(root.right.left,mp)+rob(root.right.right,mp);
+        ans=Math.max(ans,rob(root.left,mp)+rob(root.right,mp));
+
+        mp.put(root,ans);
+        return ans;
+    }
     public int rob(TreeNode root) {
-        mp=new HashMap<Pair,Integer>();
-        return dp(root,0);
+    Map<TreeNode, Integer> mp = new HashMap<>();
+    return rob(root,mp);
     }
 }
