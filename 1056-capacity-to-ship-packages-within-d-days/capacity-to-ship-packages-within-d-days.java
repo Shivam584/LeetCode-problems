@@ -1,38 +1,43 @@
 class Solution {
-    public int shipWithinDays(int[] weights, int days) {
-        int maxW=0;
-         int minW=1;
-        for(int weight : weights)
+    boolean calc(int w[],int n,int midW,int d)
+    {
+        int ed=0,s=0;
+        for(int i=0;i<n;i++)
+        {
+            if(s+w[i]>midW)
             {
-                minW=Math.max(minW,weight);
-                maxW+=weight;
+                ed++;
+                s=w[i];
             }
-       
-        int ans=maxW;
-       
+            else
+                s+=w[i];
+            
+        }
+        if(s>0)
+            ed++;
+        return d>=ed;
+    }
+    public int shipWithinDays(int[] w, int days) {
+        int minW=w[0],maxW=w[0];
+        int n=w.length;
+        int ans=minW;
+        for(int i=1;i<n;i++)
+            {
+                minW=Math.max(minW,w[i]);
+                maxW=maxW+w[i];
+            }
+        
         while(minW<=maxW)
         {
             int midW=minW+(maxW-minW)/2;
-            long calD=1,temp=0;
-            for(int weight : weights)
+            if(calc(w,n,midW,days))
             {
-                if(temp+weight<=midW)
-                    temp+=weight;
-                else
-                {
-                    calD++;
-                    temp=weight;
-                }
-            }
-                
-            if(calD<=days)
-            {
-                ans=Math.min(ans,midW);
+                ans=midW;
                 maxW=midW-1;
             }
             else
                 minW=midW+1;
         }
-        return ans;
+            return ans;
     }
 }
