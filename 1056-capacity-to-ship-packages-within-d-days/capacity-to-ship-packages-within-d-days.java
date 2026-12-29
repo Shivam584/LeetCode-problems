@@ -13,9 +13,7 @@ class Solution {
                 s+=w[i];
             
         }
-        if(s>0)
-            ed++;
-        return d>=ed;
+        return d>ed;
     }
     public int shipWithinDays(int[] w, int days) {
         int minW=w[0],maxW=w[0];
